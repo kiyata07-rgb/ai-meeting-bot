@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คู่มือการใช้งาน Meeting Bot & พรี่โต AI (User Manual v2.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0B0F19;
+      --bg-card: rgba(17, 24, 39, 0.75);
+      --bg-card-hover: rgba(30, 41, 59, 0.85);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.4);
+      --primary: #6366F1;
+      --primary-light: #818CF8;
+      --accent: #38BDF8;
+      --accent-emerald: #10B981;
+      --accent-amber: #F59E0B;
+      --accent-rose: #F43F5E;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b0f19;
+      color: var(--text-main);
+      font-family: 'Prompt', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Top Navbar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(11, 15, 25, 0.85);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #6366F1, #38BDF8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 500;
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 9999px;
+      padding: 0.5rem 1rem 0.5rem 2.25rem;
+      color: var(--text-main);
+      font-size: 0.875rem;
+      width: 240px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      width: 320px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 0.85rem;
+      width: 15px;
+      height: 15px;
+      fill: var(--text-muted);
+    }
+
+    .btn-dashboard {
+      background: #2563eb;
+      color: #fff;
+      padding: 0.5rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.15s ease;
+    }
+
+    .btn-dashboard:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    .layout-container {
+      display: flex;
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: calc(100vh - 70px);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      position: sticky;
+      top: 70px;
+      height: calc(100vh - 70px);
+      overflow-y: auto;
+      padding: 2rem 1.25rem;
+      border-right: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+
+    .nav-group-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.08em;
+      margin: 1.5rem 0 0.5rem 0.65rem;
+    }
+
+    .nav-group-title:first-child {
+      margin-top: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      margin-bottom: 0.2rem;
+    }
+
+    .nav-item:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateX(3px);
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(99, 102, 241, 0.15);
+      border-left: 3px solid var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.65rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content Area */
+    .content {
+      flex: 1;
+      padding: 2.5rem 3.5rem;
+      max-width: 960px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: rgba(17, 24, 39, 0.7);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "🤖";
+      position: absolute;
+      right: 1.5rem;
+      bottom: -1rem;
+      font-size: 7rem;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--primary-light);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #FFFFFF 30%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    .hero-meta span strong {
+      color: var(--text-main);
+    }
+
+    /* Section Styles */
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 90px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--bg-card-hover);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Role Toggle Pills */
+    .role-pills {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.35rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      width: fit-content;
+    }
+
+    .role-pill {
+      padding: 0.5rem 1.25rem;
+      border-radius: 9px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+
+    .role-pill.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+    }
+
+    /* Step Timeline */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .step-card {
+      display: flex;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .step-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-accent);
+      transform: translateX(4px);
+    }
+
+    .step-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #38BDF8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-content h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-content p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    /* Method Diagram Box */
+    .diagram-box {
+      background: #060911;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .diagram-node {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.85rem 1.25rem;
+      text-align: center;
+    }
+
+    .diagram-node.highlight {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    .diagram-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* Command Filter Tabs */
+    .command-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cmd-filter-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .cmd-filter-btn:hover,
+    .cmd-filter-btn.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Command Table */
+    .cmd-table-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    table.cmd-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.cmd-table th {
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1rem 1.25rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    table.cmd-table td {
+      padding: 1.1rem 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    table.cmd-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.cmd-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .badge-category {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .badge-personal { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .badge-team { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+    .badge-qa { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); }
+    .badge-sys { background: rgba(168, 85, 247, 0.15); color: #C084FC; }
+
+    /* Code Pill & Copy Button */
+    .code-pill {
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 0.35rem 0.65rem;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.875rem;
+      color: #38BDF8;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .code-pill:hover {
+      border-color: var(--primary-light);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .copy-icon {
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+    /* Callout Alerts */
+    .alert-box {
+      border-radius: 12px;
+      padding: 1.15rem 1.35rem;
+      margin: 1.25rem 0;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      font-size: 0.92rem;
+    }
+
+    .alert-info {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #BAE6FD;
+    }
+
+    .alert-success {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #A7F3D0;
+    }
+
+    .alert-warning {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #FDE68A;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    .faq-question {
+      padding: 1.2rem 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .faq-arrow {
+      transition: transform 0.3s ease;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      border-top: 1px solid transparent;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 500px;
+      padding: 1rem 1.5rem 1.35rem 1.5rem;
+      border-top-color: var(--border-color);
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #10B981;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 100;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        display: none;
+      }
+      .content {
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-nav {
+        padding: 0.75rem 1rem;
+      }
+      .search-box input {
+        display: none;
+      }
+      .hero-title {
+        font-size: 1.75rem;
+      }
+      .diagram-box {
+        flex-direction: column;
+      }
+      .diagram-arrow {
+        transform: rotate(90deg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Sticky Navigation -->
+  <nav class="top-nav">
+    <a href="#" class="brand">
+      <div class="brand-avatar">🤖</div>
+      <div class="brand-text">
+        <h1>Meeting Bot & พรี่โต AI</h1>
+        <span>User Manual • Version 2.2</span>
+      </div>
+    </a>
+
+    <div class="nav-actions">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24"><path d="M21.71 20.29l-5.4-5.4a8 8 0 10-1.42 1.42l5.4 5.4a1 1 0 001.42-1.42zM4 10a6 6 0 116 6 6 6 0 01-6-6z"/></svg>
+        <input type="text" id="manualSearch" placeholder="ค้นหาคำสั่งหรือเนื้อหา..." oninput="handleSearch(this.value)">
+      </div>
+      <a href="https://meeting-bot-production-8774.up.railway.app" target="_blank" class="btn-dashboard">
+        <span>🚀 ไปที่ Dashboard</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Layout Container -->
+  <div class="layout-container">
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="nav-group-title">สารบัญเอกสาร</div>
+      <a href="#overview" class="nav-item active">
+        <span>🌟</span> ภาพรวมระบบ
+      </a>
+      <a href="#admin-guide" class="nav-item">
+        <span>👑</span> แอดมิน (คุณปอนด์)
+      </a>
+      <a href="#member-guide" class="nav-item">
+        <span>👨‍💻</span> สมาชิกทีม (น้องคอม)
+      </a>
+
+      <div class="nav-group-title">การเชื่อมต่อระบบ</div>
+      <a href="#gcal-sharing" class="nav-item">
+        <span>📅</span> แชร์ Google Calendar
+        <span class="nav-badge">สำคัญ</span>
+      </a>
+      <a href="#line-linking" class="nav-item">
+        <span>🔗</span> การผูกบัญชี LINE
+      </a>
+
+      <div class="nav-group-title">คำสั่งและคู่มือ</div>
+      <a href="#commands" class="nav-item">
+        <span>💬</span> ตารางคำสั่ง LINE
+      </a>
+      <a href="#image-quota" class="nav-item">
+        <span>🎨</span> รูปภาพ AI & โควต้า
+        <span class="nav-badge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">ใหม่</span>
+      </a>
+      <a href="#focus-hub" class="nav-item">
+        <span>🍅</span> Focus & Pomodoro
+      </a>
+      <a href="#security" class="nav-item">
+        <span>🛡️</span> ความเป็นส่วนตัว
+      </a>
+      <a href="#faq" class="nav-item">
+        <span>❓</span> คำถามที่พบบ่อย (FAQ)
+      </a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+      <!-- Hero Header -->
+      <div class="hero-banner">
+        <div class="hero-tag">✨ Production Ready • Multi-Calendar & Multi-User</div>
+        <h2 class="hero-title">คู่มือการใช้งานระบบ Meeting Bot<br>& ผู้ช่วยอัจฉริยะพรี่โต AI</h2>
+        <p class="hero-desc">ระบบผู้ช่วยรุ่นพี่ QA อัจฉริยะ บริหารจัดการนัดหมายส่วนตัว ตรวจสอบเวลาว่างตรงกันทั้งทีม และเครื่องมือยกระดับการทำงาน QA Automation แบบครบวงจร</p>
+        
+        <div class="hero-meta">
+          <span>เวอร์ชัน: <strong>2.2 (Multi-Calendar)</strong></span>
+          <span>เซิร์ฟเวอร์: <strong>Railway Production</strong></span>
+          <span>ทีมผู้พัฒนา: <strong>QA & Automation Team</strong></span>
+          <span>อีเมลองค์กร: <strong>@merudy.com</strong></span>
+        </div>
+      </div>
+
+      <!-- Section 1: Overview -->
+      <section id="overview">
+        <div class="section-header">
+          <div class="section-icon">🌟</div>
+          <h3 class="section-title">1. ภาพรวมระบบและฟีเจอร์เด่น (System Overview)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🤖 บุคลิกภาพ "พรี่โต" Senior QA Lead</div>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">
+            พรี่โตเปรียบเสมือนพี่เลี้ยง QA ประจำทีม ที่คอยเตือนสติ ให้กำลังใจ แนะนำเทคนิคการตรวจรับซอฟต์แวร์ และช่วยจัดการตารางนัดหมายไม่ให้ชนกัน พร้อมฟังก์ชันเด่น 6 ด้าน:
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+              <div style="color: var(--accent); font-weight: 600; margin-bottom: 0.3rem;">📅 ระบบ Multi-Calendar</div>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">เชื่อมต่อปฏิทินของทั้งคุณปอนด์และทีมงาน (น้องคอม) เข้าด้วยกันอย่างเป็นสัดส่วน</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+              <div style="color: var(--accent-emerald); font-weight: 600; margin-bottom: 0.3rem;">🤝 หาเวลาว่างตรงกันทั้งทีม</div>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">คำสั่ง <code>/findfree</code> คำนวณช่วงเวลาว่างที่ตรงกันทุกคนในทีมเพื่อนัดประชุมได้ทันที</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+              <div style="color: var(--primary-light); font-weight: 600; margin-bottom: 0.3rem;">🔗 ผูกบัญชี LINE ส่วนตัว</div>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">คำสั่ง <code>/link</code> สมาชิกสามารถดูตารางของตนเองได้ โดยไม่ปะปนกับตารางแอดมิน</div>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 1rem;">
+              <div style="color: var(--accent-amber); font-weight: 600; margin-bottom: 0.3rem;">🛠️ QA Power Tools</div>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">สร้าง Test Scenario (<code>/testcase</code>), บั๊กรีพอร์ต (<code>/bug</code>), และจัดเวลาโฟกัส (<code>/focus</code>)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Admin Guide -->
+      <section id="admin-guide">
+        <div class="section-header">
+          <div class="section-icon">👑</div>
+          <h3 class="section-title">2. คู่มือสำหรับแอดมิน: คุณปอนด์ (Admin Guide)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🔑 2.1 การเข้าสู่ระบบของแอดมิน</div>
+          <p style="color: var(--text-muted); margin-bottom: 1rem;">คุณปอนด์สามารถเข้าใช้งานระบบได้สะดวกผ่าน 2 วิธี:</p>
+          <ul style="color: var(--text-muted); margin-left: 1.5rem; margin-bottom: 1.25rem;">
+            <li><strong>Passcode ดั้งเดิม:</strong> กรอกรหัสผ่าน <code>053845384</code> เพื่อเข้า Dashboard ได้ทันที</li>
+            <li><strong>Corporate Account:</strong> ใช้อีเมล <code>pond@merudy.com</code> และรหัสผ่านที่ตั้งไว้</li>
+          </ul>
+
+          <div class="card-title" style="margin-top: 1.5rem;">👥 2.2 การอนุมัติสมาชิกทีมใหม่ (Member Approval)</div>
+          <p style="color: var(--text-muted); margin-bottom: 0.75rem;">
+            เมื่อมีพนักงานใหม่ลงทะเบียน ระบบจะแจ้งเตือนเข้าห้องแชท LINE ของคุณปอนด์โดยอัตโนมัติ:
+          </p>
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-badge">1</div>
+              <div class="step-content">
+                <h4>รับการแจ้งเตือนใน LINE</h4>
+                <p>LINE Bot จะยิงข้อความแจ้งเตือนพร้อมชื่อ-นามสกุล และอีเมลของสมาชิกใหม่</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-badge">2</div>
+              <div class="step-content">
+                <h4>เปิดหน้าต่างจัดการสมาชิก</h4>
+                <p>บน Dashboard ให้คลิกปุ่ม <strong>"👑 จัดการสมาชิก"</strong> ที่แถบนำทางด้านบน</p>
+              </div>
+            </div>
+            <div class="step-card">
+              <div class="step-badge">3</div>
+              <div class="step-content">
+                <h4>คลิกอนุมัติ (Approve)</h4>
+                <p>กดปุ่มอนุมัติเพื่อให้สมาชิกสามารถเข้าสู่ระบบและเริ่มใช้งานปฏิทินได้ทันที</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top: 2rem;">🎛️ 2.3 การสลับดูปฏิทินทั้งทีมบน Dashboard</div>
+          <p style="color: var(--text-muted);">
+            แถบควบคุมด้านบนของ Dashboard จะมีเมนูตัวเลือกปฏิทิน:
+          </p>
+          <div class="alert-box alert-info">
+            <span>💡</span>
+            <div>
+              <strong>โหมดปฏิทินของแอดมิน:</strong>
+              <br>• <strong>ทั้งทีม (All Calendars):</strong> แสดงนัดหมายของทุกคนรวมกันบน Timeline เดียว พร้อมป้ายกำกับชื่อเจ้าของ
+              <br>• <strong>เฉพาะคุณปอนด์:</strong> กรองดูเฉพาะตารางงานส่วนตัว
+              <br>• <strong>เฉพาะน้องคอม (หรือสมาชิกคนอื่น):</strong> เจาะดูเฉพาะตารางงานของสมาชิกท่านนั้น
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top: 2rem;">🛡️ 2.4 การสลับแท็บ Dashboard: ตารางงาน & มอนิเตอร์สุขภาพบอท</div>
+          <p style="color: var(--text-muted); margin-bottom: 0.8rem;">
+            Dashboard ได้รับการแยกหน้าออกเป็น 2 แท็บหลักเพื่อความเป็นระเบียบและประสิทธิภาพการใช้งานสูงสุด:
+          </p>
+          <div class="grid grid-2" style="margin-bottom: 1rem;">
+            <div class="step-card" style="border: 1px solid rgba(59, 130, 246, 0.3);">
+              <h4>📅 1. แท็บตารางงาน & ประชุม (Schedule Workspace)</h4>
+              <p>โฟกัสเฉพาะวาระงานของวันนี้/พรุ่งนี้, ลิงก์เข้า Google Meet ทันที, ตารางสัปดาห์ 7 วัน (Weekly Matrix), และคอนโซลคำสั่ง</p>
+            </div>
+            <div class="step-card" style="border: 1px solid rgba(16, 185, 129, 0.3);">
+              <h4>🛡️ 2. แท็บมอนิเตอร์สุขภาพบอท (Bot & System Health)</h4>
+              <p>รวมศูนย์เช็กความพร้อมบอทพรี่โต, บอท รปภ. พรี่เอ็ม, โควต้า LINE 600 ข้อความ, สมองกล Gemini AI, Supabase DB, และปุ่ม Safe Test จำลองแจ้งเตือน</p>
+            </div>
+          </div>
+          <div class="alert-box alert-success">
+            <span>⚡</span>
+            <div>
+              <strong>คีย์ลัดและทางลัดด่วน:</strong>
+              <br>• กดปุ่มเลข <code>1</code> บนคีย์บอร์ดเพื่อเปิดหน้าตารางงาน | กดเลข <code>2</code> เพื่อเปิดหน้ามอนิเตอร์สุขภาพบอท
+              <br>• สามารถคลิกที่ <strong>Unified Status Pill</strong> ด้านบนสุด หรือกด <code>Ctrl + K</code> เพื่อค้นหาและสลับหน้าได้ทันที
+              <br>• ระบบจะจดจำแท็บล่าสุดที่คุณเปิดไว้ผ่านเบราว์เซอร์อัตโนมัติ (หรือใช้ URL <code>/#monitor</code> เพื่อบุ๊กมาร์กตรง)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Member Guide -->
+      <section id="member-guide">
+        <div class="section-header">
+          <div class="section-icon">👨‍💻</div>
+          <h3 class="section-title">3. คู่มือสำหรับสมาชิกทีม: น้องคอมและทีมงาน (Team Member Guide)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🚀 3 ขั้นตอนเริ่มต้นใช้งานสำหรับสมาชิกใหม่</div>
+
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-badge">1</div>
+              <div class="step-content">
+                <h4>ลงทะเบียนด้วยอีเมล @merudy.com</h4>
+                <p>เข้าหน้าแรกของระบบ สลับไปที่แท็บ <strong>"ลงทะเบียน (Register)"</strong> กรอกชื่อ-นามสกุล, ชื่อเล่น (เช่น น้องคอม), แผนก และตั้งรหัสผ่าน</p>
+                <div class="alert-box alert-warning" style="margin: 0.5rem 0;">
+                  <span>⚠️</span>
+                  <div>ระบบจะไม่อนุญาตให้อีเมลทั่วไป เช่น @gmail.com หรือ @hotmail.com สมัคร ต้องใช้อีเมลองค์กรเท่านั้น</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">2</div>
+              <div class="step-content">
+                <h4>รอการอนุมัติจากคุณปอนด์ (Admin)</h4>
+                <p>หลังส่งฟอร์ม ให้แจ้งคุณปอนด์เพื่อกดอนุมัติสิทธิ์ เมื่ออนุมัติแล้วจะสามารถล็อกอินเข้าใช้งานได้ทันที</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">3</div>
+              <div class="step-content">
+                <h4>ตั้งค่าชื่อเรียกแทนตัว (Aliases)</h4>
+                <p>คลิก <strong>"⚙️ โปรไฟล์"</strong> มุมขวาบน สามารถใส่ชื่อเล่นหรือฉายา เช่น <code>คอม, น้องคอม, kom</code> เพื่อให้พรี่โตจดจำตัวคุณได้แม่นยำ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Google Calendar Sharing -->
+      <section id="gcal-sharing">
+        <div class="section-header">
+          <div class="section-icon">📅</div>
+          <h3 class="section-title">4. วิธีแชร์ Google Calendar (Method A: Step-by-Step)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">สถาปัตยกรรมแชร์ปฏิทิน (Method A: Direct Sharing)</div>
+          <p style="color: var(--text-muted);">
+            เพื่อให้บอทและคุณปอนด์สามารถช่วยประสานตารางและหาเวลาว่างตรงกันได้ สมาชิกทีมเพียงแชร์ปฏิทินของตนเองมายังบัญชีของคุณปอนด์เพียงครั้งเดียว (ใช้เวลาไม่ถึง 1 นาที):
+          </p>
+
+          <div class="diagram-box">
+            <div class="diagram-node">
+              <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">📅</div>
+              <strong>ปฏิทินของน้องคอม</strong>
+              <div style="font-size: 0.8rem; color: var(--text-dim);">kom@merudy.com</div>
+            </div>
+            <div class="diagram-arrow">──(แชร์สิทธิ์)──▶</div>
+            <div class="diagram-node highlight">
+              <div style="font-size: 1.5rem; margin-bottom: 0.3rem;">🤖</div>
+              <strong>Meeting Bot & คุณปอนด์</strong>
+              <div style="font-size: 0.8rem; color: var(--accent);">pond@merudy.com</div>
+            </div>
+          </div>
+
+          <div class="steps-container" style="margin-top: 1.5rem;">
+            <div class="step-card">
+              <div class="step-badge">1</div>
+              <div class="step-content">
+                <h4>เปิด Google Calendar</h4>
+                <p>เข้าไปที่เว็บ <a href="https://calendar.google.com" target="_blank" style="color: var(--accent);">calendar.google.com</a> ด้วยบัญชี Google ที่ใช้ทำงาน</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">2</div>
+              <div class="step-content">
+                <h4>เลือกการตั้งค่าปฏิทิน</h4>
+                <p>ที่แถบซ้ายล่าง ตรงหัวข้อ <strong>"ปฏิทินของฉัน (My calendars)"</strong> กดที่จุด 3 จุด (⋮) ข้างชื่อปฏิทินของคุณ แล้วเลือก <strong>"การตั้งค่าและการแชร์ (Settings and sharing)"</strong></p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">3</div>
+              <div class="step-content">
+                <h4>เพิ่มอีเมลของคุณปอนด์</h4>
+                <p>เลื่อนลงมาที่หัวข้อ <strong>"แชร์กับบุคคลหรือกลุ่มที่ต้องการ (Share with specific people or groups)"</strong> แล้วกดปุ่ม <strong>"➕ เพิ่มบุคคลและกลุ่ม (Add people and groups)"</strong></p>
+                <p>กรอกอีเมล: <span class="code-pill" onclick="copyText('pond@merudy.com')">pond@merudy.com <span class="copy-icon">📋</span></span></p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">4</div>
+              <div class="step-content">
+                <h4>กำหนดสิทธิ์ (Permissions)</h4>
+                <p>เลือกสิทธิ์เป็น <strong>"ดูรายละเอียดของกิจกรรมทั้งหมด (See all event details)"</strong> หรือ <strong>"ทำการเปลี่ยนแปลงกิจกรรม (Make changes to events)"</strong> แล้วกด <strong>"ส่ง (Send)"</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert-box alert-success" style="margin-top: 1.5rem;">
+            <span>✅</span>
+            <div>
+              <strong>เรียบร้อย!</strong> หลังจากแชร์แล้ว ช่อง Google Calendar ID ในหน้า Profile บนเว็บ Dashboard จะใช้อีเมลของคุณ (เช่น <code>kom@merudy.com</code>) โดยอัตโนมัติ
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: LINE Linking -->
+      <section id="line-linking">
+        <div class="section-header">
+          <div class="section-icon">🔗</div>
+          <h3 class="section-title">5. การผูกบัญชี LINE (LINE Identity Linking)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">ขั้นตอนการผูก LINE ส่วนตัวกับระบบ</div>
+          <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            เมื่อผูกบัญชีเรียบร้อยแล้ว ทุกครั้งที่คุณพิมพ์คำสั่งใน LINE พรี่โตจะแสดงข้อมูลปฏิทินของคุณโดยเฉพาะทันที:
+          </p>
+
+          <div class="steps-container">
+            <div class="step-card">
+              <div class="step-badge">1</div>
+              <div class="step-content">
+                <h4>เพิ่มเพื่อน LINE Official</h4>
+                <p>สแกน QR Code หรือเพิ่มเพื่อนกับบัญชีบอทของทีม</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">2</div>
+              <div class="step-content">
+                <h4>พิมพ์คำสั่ง /link ตามด้วยอีเมล</h4>
+                <p>เปิดหน้าต่างแชทแล้วพิมพ์คำสั่ง:</p>
+                <div style="margin: 0.5rem 0;">
+                  <span class="code-pill" onclick="copyText('/link kom@merudy.com')">/link kom@merudy.com <span class="copy-icon">📋</span></span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-dim);">*(เปลี่ยน <code>kom@merudy.com</code> เป็นอีเมลของคุณเองที่สมัครไว้ในระบบ)*</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-badge">3</div>
+              <div class="step-content">
+                <h4>รับข้อความยืนยันจากพรี่โต</h4>
+                <p>พรี่โตจะส่งข้อความตอบกลับยืนยันการเชื่อมต่อสำเร็จ:</p>
+                <div style="background: rgba(16, 185, 129, 0.1); border-left: 3px solid var(--accent-emerald); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.88rem; color: #A7F3D0; margin-top: 0.5rem;">
+                  🔗 <strong>ผูกบัญชี LINE สำเร็จ!</strong><br>
+                  สวัสดีครับคุณ น้องคอม (kom@merudy.com) 🎉 ตอนนี้คุณสามารถสั่งงานและเช็คตารางนัดหมายของคุณผ่าน LINE ได้แล้วครับ!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Commands Reference -->
+      <section id="commands">
+        <div class="section-header">
+          <div class="section-icon">💬</div>
+          <h3 class="section-title">6. ตารางรวมคำสั่ง LINE Bot (LINE Commands Reference)</h3>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="command-filters">
+          <button class="cmd-filter-btn active" onclick="filterCommands('all')">ทั้งหมด (All)</button>
+          <button class="cmd-filter-btn" onclick="filterCommands('personal')">ปฏิทินส่วนตัว (Personal)</button>
+          <button class="cmd-filter-btn" onclick="filterCommands('team')">ตารางทีม (Multi-Calendar)</button>
+          <button class="cmd-filter-btn" onclick="filterCommands('qa')">เครื่องมือ QA Tools</button>
+          <button class="cmd-filter-btn" onclick="filterCommands('sys')">ระบบ & AI</button>
+        </div>
+
+        <div class="cmd-table-wrapper">
+          <table class="cmd-table" id="cmdTable">
+            <thead>
+              <tr>
+                <th style="width: 15%;">หมวดหมู่</th>
+                <th style="width: 25%;">คำสั่ง (Command)</th>
+                <th style="width: 35%;">การทำงาน</th>
+                <th style="width: 25%;">ตัวอย่าง</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Personal -->
+              <tr data-category="personal">
+                <td><span class="badge-category badge-personal">ส่วนตัว</span></td>
+                <td><span class="code-pill" onclick="copyText('/today')">/today <span class="copy-icon">📋</span></span></td>
+                <td>สรุปตารางนัดหมายวันนี้ของตนเอง พร้อมลิงก์ Google Meet</td>
+                <td><span class="code-pill" onclick="copyText('/today')">/today</span> หรือพิมพ์ <code>วันนี้</code></td>
+              </tr>
+              <tr data-category="personal">
+                <td><span class="badge-category badge-personal">ส่วนตัว</span></td>
+                <td><span class="code-pill" onclick="copyText('/tomorrow')">/tomorrow <span class="copy-icon">📋</span></span></td>
+                <td>สรุปนัดหมายของตนเองในวันพรุ่งนี้</td>
+                <td><span class="code-pill" onclick="copyText('/tomorrow')">/tomorrow</span> หรือพิมพ์ <code>พรุ่งนี้</code></td>
+              </tr>
+              <tr data-category="personal">
+                <td><span class="badge-category badge-personal">ส่วนตัว</span></td>
+                <td><span class="code-pill" onclick="copyText('/next')">/next <span class="copy-icon">📋</span></span></td>
+                <td>ขอนัดหมายลำดับถัดไปที่กำลังจะมาถึง</td>
+                <td><span class="code-pill" onclick="copyText('/next')">/next</span> หรือพิมพ์ <code>นัดถัดไป</code></td>
+              </tr>
+              <tr data-category="personal">
+                <td><span class="badge-category badge-personal">ส่วนตัว</span></td>
+                <td><span class="code-pill" onclick="copyText('/free')">/free <span class="copy-icon">📋</span></span></td>
+                <td>ตรวจสอบช่วงเวลาว่างตลอดทั้งวันของคุณ</td>
+                <td><span class="code-pill" onclick="copyText('/free')">/free</span> หรือพิมพ์ <code>เวลาว่าง</code></td>
+              </tr>
+              <tr data-category="personal">
+                <td><span class="badge-category badge-personal">ส่วนตัว</span></td>
+                <td><span class="code-pill" onclick="copyText('/conflicts')">/conflicts <span class="copy-icon">📋</span></span></td>
+                <td>ตรวจสอบนัดหมายที่มีเวลาซ้อนทับกันของคุณ</td>
+                <td><span class="code-pill" onclick="copyText('/conflicts')">/conflicts</span> หรือพิมพ์ <code>ชน</code></td>
+              </tr>
+              <tr data-category="personal">
+                <td><span class="badge-category badge-personal" style="background: rgba(37,99,235,0.2); color: #60a5fa;">แดชบอร์ด</span></td>
+                <td><span class="code-pill" onclick="copyText('/dashboard')">/dashboard <span class="copy-icon">📋</span></span></td>
+                <td>ขอลิงก์เข้าสู่ระบบเว็บ Dashboard พร้อมระบบ <strong>1-Click Magic Login</strong> จาก LINE ทันที</td>
+                <td><span class="code-pill" onclick="copyText('/dashboard')">/dashboard</span> หรือพิมพ์ <code>เว็บ</code></td>
+              </tr>
+
+              <!-- Team -->
+              <tr data-category="team">
+                <td><span class="badge-category badge-team">ตารางทีม</span></td>
+                <td><span class="code-pill" onclick="copyText('/findfree')">/findfree <span class="copy-icon">📋</span></span></td>
+                <td><strong>หาเวลาว่างตรงกันทุกคนในทีม</strong> (คุณปอนด์ + น้องคอม) สำหรับนัดประชุม</td>
+                <td><span class="code-pill" onclick="copyText('/findfree')">/findfree</span> หรือ <code>หาเวลาว่างตรงกัน</code></td>
+              </tr>
+              <tr data-category="team">
+                <td><span class="badge-category badge-team">ตารางทีม</span></td>
+                <td><span class="code-pill" onclick="copyText('/link kom@merudy.com')">/link &lt;email&gt; <span class="copy-icon">📋</span></span></td>
+                <td>ผูกบัญชี LINE ปัจจุบันเข้ากับอีเมลผู้ใช้งานในระบบ</td>
+                <td><code>/link kom@merudy.com</code></td>
+              </tr>
+
+              <!-- QA -->
+              <tr data-category="qa">
+                <td><span class="badge-category badge-qa">เครื่องมือ QA</span></td>
+                <td><span class="code-pill" onclick="copyText('/testcase')">/testcase &lt;ฟีเจอร์&gt; <span class="copy-icon">📋</span></span></td>
+                <td>ให้พรี่โตช่วยร่าง Test Scenario / Test Cases ให้ครบทั้ง Positive/Negative/Edge</td>
+                <td><code>/testcase ระบบ Forgot Password</code></td>
+              </tr>
+              <tr data-category="qa">
+                <td><span class="badge-category badge-qa">เครื่องมือ QA</span></td>
+                <td><span class="code-pill" onclick="copyText('/bug')">/bug &lt;อาการ&gt; <span class="copy-icon">📋</span></span></td>
+                <td>ให้พรี่โตจัดระเบียบข้อมูลเป็น Bug Report มาตรฐานพร้อม Steps to reproduce</td>
+                <td><code>/bug จ่ายเงินแล้วค้างหน้าหมุน</code></td>
+              </tr>
+              <tr data-category="qa">
+                <td><span class="badge-category badge-qa">เครื่องมือ QA</span></td>
+                <td><span class="code-pill" onclick="copyText('/focus 2')">/focus &lt;ชั่วโมง&gt; <span class="copy-icon">📋</span></span></td>
+                <td>คำนวณและบล็อกเวลาโฟกัสทำงานลึก โดยไม่ให้กระทบกับนัดหมายเดิม</td>
+                <td><code>/focus 2</code> (บล็อกเวลา 2 ชม.)</td>
+              </tr>
+              <tr data-category="qa">
+                <td><span class="badge-category badge-qa">เครื่องมือ QA</span></td>
+                <td><span class="code-pill" onclick="copyText('/note')">/note &lt;หัวข้อ&gt; | &lt;เนื้อหา&gt; <span class="copy-icon">📋</span></span></td>
+                <td>บันทึกสรุปสาระสำคัญจากการประชุมหรือข้อตกลงงาน</td>
+                <td><code>/note สรุป Release | ผ่านเทสแล้ว</code></td>
+              </tr>
+
+              <!-- Sys -->
+              <tr data-category="sys">
+                <td><span class="badge-category badge-sys">ระบบ & AI</span></td>
+                <td><span class="code-pill" onclick="copyText('/quota')">/quota <span class="copy-icon">📋</span></span></td>
+                <td>เช็คโควต้าข้อความ AI รายวันและจำนวนคงเหลือ</td>
+                <td><code>/quota</code></td>
+              </tr>
+              <tr data-category="sys">
+                <td><span class="badge-category badge-sys">ระบบ & AI</span></td>
+                <td><span class="code-pill" onclick="copyText('/health')">/health <span class="copy-icon">📋</span></span></td>
+                <td>รายงานสถานะสมอง AI, โมเดลที่ใช้งาน, และความเร็วตอบสนอง (Latency)</td>
+                <td><code>/health</code></td>
+              </tr>
+              <tr data-category="sys">
+                <td><span class="badge-category badge-sys">ระบบ & AI</span></td>
+                <td><span class="code-pill" onclick="copyText('/reset_ai')">/reset_ai <span class="copy-icon">📋</span></span></td>
+                <td>ล้างแคชและรีเซ็ตหน่วยความจำชั่วคราวของสมอง AI พรี่โต</td>
+                <td><code>/reset_ai</code></td>
+              </tr>
+              <tr data-category="sys">
+                <td><span class="badge-category badge-sys">ระบบ & AI</span></td>
+                <td><span class="code-pill" onclick="copyText('/help')">/help <span class="copy-icon">📋</span></span></td>
+                <td>แสดงคู่มือแนะนำคำสั่งทั้งหมดแบบกระชับ</td>
+                <td><code>/help</code></td>
+              </tr>
+              <tr data-category="visual">
+                <td><span class="badge-category" style="background: rgba(168, 85, 247, 0.15); color: #C084FC;">ภาพ & กราฟิก</span></td>
+                <td><span class="code-pill" onclick="copyText('/card')">/card <span class="copy-icon">📋</span></span></td>
+                <td>สร้างรูปภาพการ์ดตารางงานความละเอียดสูง (1080x1350) สไตล์ Sunset Glassmorphism</td>
+                <td><code>/card</code> หรือ <code>การ์ดตาราง</code></td>
+              </tr>
+              <tr data-category="visual">
+                <td><span class="badge-category" style="background: rgba(168, 85, 247, 0.15); color: #C084FC;">ภาพ & กราฟิก</span></td>
+                <td><span class="code-pill" onclick="copyText('/image')">/image <span class="copy-icon">📋</span></span></td>
+                <td>เสกรูปภาพ AI ด้วย FLUX.1 Engine ฟรี ไม่กินโควต้า LINE Push (0 Push Quota)</td>
+                <td><code>/image หมาเฟรนช์บูลด็อกเขียนโค้ด QA</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert-box alert-info">
+          <span>💬</span>
+          <div>
+            <strong>สามารถคุยภาษาธรรมชาติได้เลย:</strong> นอกเหนือจากคำสั่ง <code>/</code> สมาชิกสามารถพิมพ์คุยกับพรี่โตได้เป็นกันเอง เช่น <em>"พรี่โต วันนี้มีประชุมอะไรบ้าง"</em>, <em>"เหนื่อยจังเลยขอกำลังใจหน่อย"</em> หรือ <em>"ช่วยวิเคราะห์บั๊กนี้ให้หน่อย"</em>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Image Generation & Quota Policy -->
+      <section id="image-quota">
+        <div class="section-header">
+          <div class="section-icon">🎨</div>
+          <h3 class="section-title">7. ระบบรูปภาพอัจฉริยะ & นโยบายประหยัดโควต้า (Image Generation & Quota)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🎨 การสร้างรูปภาพ 2 รูปแบบ (Dual Image Generation Engine)</div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem;">
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem;">
+              <h4 style="color: #c084fc; margin-bottom: 0.5rem;">Type 1: AI Prompt-to-Image (/image, /draw)</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                ผู้ใช้สามารถพิมพ์ <code>/image &lt;คำอธิบายภาพ&gt;</code> หรือ <code>/draw</code> เพื่อให้ Gemini Flash-Lite ช่วยขัดเกลา Prompt ภาษาไทยเป็นอังกฤษ แล้วสร้างรูปความละเอียดสูง 1024x1024 ด้วย <strong>FLUX.1 Engine</strong> ภายใน 2-4 วินาที ส่งกลับผ่าน LINE Reply Token ฟรี 100% ไม่เสียโควต้า Push
+              </p>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.25rem;">
+              <h4 style="color: #38bdf8; margin-bottom: 0.5rem;">Type 2: การ์ดตารางงานอินโฟกราฟิก (/card & 18:00 Wrap-up)</h4>
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                🌆 <strong>สรุปหลังเลิกงาน 18:00:</strong> ส่งการ์ดรูปภาพ Sunset Glassmorphism (1080x1350 px) สรุปนัดหมาย, เวลาโฟกัส, Pomodoro streak และคำอวยพรส่งท้ายจากพรี่โต<br>
+                🌅 <strong>/card:</strong> สั่งสร้างการ์ดตารางงานของวันนี้ได้ตลอดเวลา
+              </p>
+            </div>
+          </div>
+
+          <div class="alert-box alert-success" style="margin-top: 1.25rem;">
+            <span>⚡</span>
+            <div>
+              <strong>นโยบายประหยัดโควต้า LINE Push (ลดการใช้งานลงกว่า 75%):</strong><br>
+              • แจ้งเตือนประชุมเหลือรอบเดียว <strong>T-10 นาที</strong> พร้อมปุ่มเข้า Google Meet ทันที<br>
+              • ตัด Alert เวลาว่าง 2 ชม. และตัดสรุปยามดึก 21:00 น. เพื่อสงวนโควต้าฟรี 500 ข้อความ/เดือน ใช้เพียง ~75-95 ข้อความเท่านั้น
+            </div>
+          </div>
+
+          <div style="background: rgba(99, 102, 241, 0.06); border: 1px solid rgba(99, 102, 241, 0.25); border-radius: 12px; padding: 1.25rem; margin-top: 1rem;">
+            <h4 style="color: #a5b4fc; margin-bottom: 0.5rem;">🎭 คาแรคเตอร์ใหม่: พรี่โต Meme Edition</h4>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              • <strong>มุกเกย์ & ชายแท้สายเบิ้ม:</strong> หยอดมุกมีมพี่โตขวัญใจชาวเน็ต ("เบิ้มๆ คือลือ", "อย่าหันหลังให้พรี่นะไอ้น้อง", "ระวังตูดระบม")<br>
+              • <strong>โหมดด่ากลับ (Roast-back):</strong> ถ้าโดนพิมพ์หยาบคายด่ามา พรี่โตจะตอกกลับทันควันด้วยคำพูดกวนๆ ("มึง", "กู", "ปากแซ่บนะมึง", "เดี๋ยวปั๊ดฟาดด้วยท่อนแขน") แบบฮาๆ ไม่ยอมใคร<br>
+              • <strong>โหมดพี่ชายแสนดี:</strong> ถ้าพูดคุยด้วยดีๆ สุภาพ หรือปรึกษาเรื่องงาน QA พรี่โตจะสลับเป็นรุ่นพี่แสนอบอุ่น คมคาย และแนะนำอย่างมืออาชีพทันที
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Focus & Pomodoro Hub -->
+      <section id="focus-hub">
+        <div class="section-header">
+          <div class="section-icon">🍅</div>
+          <h3 class="section-title">8. เครื่องมือช่วยโฟกัสงาน (Pomodoro Focus Hub & YouTube Music)</h3>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🍅 ตัวช่วยโฟกัสงานและเปิดเพลงคลอประจำตัวบน Dashboard</div>
+          <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+            ที่มุมขวาล่างของหน้าจอ Dashboard จะมีปุ่มลอยตัว <strong>🍅 25:00 🎵</strong> ซึ่งสามารถคลิกเพื่อเปิดแผงควบคุม <strong>Focus & Productivity Hub</strong> สไตล์ Glassmorphism ได้ตลอดเวลา
+          </p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+            <div style="background: rgba(244, 63, 94, 0.06); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: 14px; padding: 1.25rem;">
+              <h4 style="color: #fb7185; font-size: 1.05rem; margin-bottom: 0.5rem;">⏱️ ตัวจับเวลา Pomodoro Timer</h4>
+              <ul style="color: var(--text-muted); font-size: 0.9rem; padding-left: 1.2rem; line-height: 1.6;">
+                <li><strong>3 โหมดมาตรฐาน:</strong> Focus 25m, พักสั้น 5m, พักยาว 15m</li>
+                <li><strong>Browser Tab Title:</strong> แสดงเวลานับถอยหลังบนหัวแท็บ แม้สลับไปทำงานอื่น</li>
+                <li><strong>Web Audio Chime:</strong> เสียงกระดิ่งกังวานใสแจ้งเตือนเมื่อหมดเวลา</li>
+                <li><strong>Desktop Notification:</strong> หน้าต่างเด้งแจ้งเตือนผ่านคอมพิวเตอร์</li>
+                <li><strong>ตัวนับสะสม (🍅 Streak):</strong> บันทึกรอบความสำเร็จประจำวันลงเบราว์เซอร์อัตโนมัติ</li>
+              </ul>
+            </div>
+
+            <div style="background: rgba(225, 29, 72, 0.06); border: 1px solid rgba(225, 29, 72, 0.25); border-radius: 14px; padding: 1.25rem;">
+              <h4 style="color: #f43f5e; font-size: 1.05rem; margin-bottom: 0.5rem;">🎵 YouTube Music Compact Popout</h4>
+              <ul style="color: var(--text-muted); font-size: 0.9rem; padding-left: 1.2rem; line-height: 1.6;">
+                <li><strong>ไร้โฆษณา 100%:</strong> ดึงสิทธิ์บัญชี YouTube Premium ที่ล็อกอินอยู่ในเครื่องได้ทันที</li>
+                <li><strong>Compact Player:</strong> เปิดหน้าต่างขนาดกะทัดรัด (480x640) วางคู่กับ Dashboard ได้พอดี</li>
+                <li><strong>พรีเซ็ตเพลย์ลิสต์:</strong> Lofi Beats, Deep Focus Piano, Coding Synthwave หรือใส่ลิงก์เพลงโปรดของตนเอง</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: Security -->
+      <section id="security">
+        <div class="section-header">
+          <div class="section-icon">🛡️</div>
+          <h3 class="section-title">9. ระบบความปลอดภัยและความเป็นส่วนตัว (Privacy & Security)</h3>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div style="border-left: 3px solid var(--accent-rose); padding-left: 1rem;">
+              <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 0.3rem;">1. การป้องกันความเป็นส่วนตัวจากบุคคลภายนอก (Guest Privacy Guard)</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                บุคคลภายนอกที่ยังไม่ได้ผูกบัญชี (Guest) จะ<strong>ไม่สามารถ</strong>สั่งคำสั่งเข้าถึงปฏิทิน เช่น <code>/today</code> หรือ <code>/free</code> เพื่อส่องตารางงานของคุณปอนด์หรือสมาชิกทีมได้เด็ดขาด พรี่โตจะปฏิเสธการเข้าถึงทันที
+              </p>
+            </div>
+
+            <div style="border-left: 3px solid var(--primary); padding-left: 1rem;">
+              <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 0.3rem;">2. การแบ่งระดับสิทธิ์บนหน้าเว็บ (Role-based Dashboard Access)</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                <strong>Admin (คุณปอนด์):</strong> สามารถดูตารางรวมทั้งทีม และจัดการอนุมัติ/ระงับสิทธิ์สมาชิก<br>
+                <strong>Member (น้องคอม):</strong> ล็อกอินแล้วจะมองเห็น<strong>เฉพาะปฏิทินของตนเอง</strong> ไม่สามารถก้าวก่ายตารางส่วนตัวของสมาชิกท่านอื่นได้
+              </p>
+            </div>
+
+            <div style="border-left: 3px solid var(--accent-emerald); padding-left: 1rem;">
+              <h4 style="color: #fff; font-size: 1.05rem; margin-bottom: 0.3rem;">3. การเข้ารหัสผ่านความปลอดภัยสูง (PBKDF2 SHA-256)</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                รหัสผ่านของผู้ใช้ทุกคนจะถูกแปลงด้วยกระบวนการทางคณิตศาสตร์ความปลอดภัยสูงพร้อม Salt ป้องกันการรั่วไหลและการถอดรหัส
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 10: FAQ -->
+      <section id="faq">
+        <div class="section-header">
+          <div class="section-icon">❓</div>
+          <h3 class="section-title">10. คำถามที่พบบ่อย (Frequently Asked Questions)</h3>
+        </div>
+
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>แชร์ปฏิทินใน Google Calendar แล้ว ทำไมสั่ง /today แล้วบอทบอกว่าไม่มีนัดหมาย?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            1. ตรวจสอบว่าใน Google Calendar คุณได้เพิ่มอีเมล <code>pond@merudy.com</code> ในช่องแชร์ปฏิทินเรียบร้อยแล้ว<br>
+            2. ตรวจสอบว่าในหน้าโปรไฟล์บนเว็บ Dashboard ช่อง Google Calendar ID สะกดตรงกับอีเมลของคุณถูกต้องหรือไม่<br>
+            3. ตรวจสอบว่านัดหมายใน Google Calendar ไม่ได้ถูกตั้งค่าเป็น "ส่วนตัวแบบซ่อนเนื้อหา (Private)" จนระบบไม่ได้รับสิทธิ์อ่าน
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>พิมพ์คำสั่งใน LINE แล้ว พรี่โตบอกว่า "นี่คือพื้นที่ส่วนตัวของน้องปอนด์"?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            สาเหตุเกิดจากบัญชี LINE ของคุณยังไม่ได้เชื่อมโยงกับอีเมลในระบบ ให้พิมพ์คำสั่ง <code>/link อีเมลของคุณ@merudy.com</code> เพื่อผูกบัญชีหนึ่งครั้งก่อน หลังจากนั้นจะสามารถสั่งงานตารางของตนเองได้ตามปกติครับ
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>ลืมรหัสผ่านสำหรับเข้าเว็บ Dashboard ต้องทำอย่างไร?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            ให้แจ้งคุณปอนด์ (System Admin) เพื่อให้แอดมินเข้าไปจัดการรหัสผ่านใหม่ให้ผ่านหน้า Dashboard ควบคุมสมาชิก หรือลบบัญชีเพื่อให้ลงทะเบียนใหม่ได้ครับ
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>ทำไมระบบไม่ยอมให้ลงทะเบียนด้วยอีเมล @gmail.com?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            เพื่อความปลอดภัยสูงสุดของข้อมูลภายในองค์กร ระบบจึงอนุญาตให้เฉพาะอีเมลที่ลงท้ายด้วย <code>@merudy.com</code> เท่านั้นครับ
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-color); text-align: center; color: var(--text-dim); font-size: 0.85rem;">
+        <p>Meeting Bot & พรี่โต AI • Developed with ❤️ by Merudy QA Automation Team</p>
+        <p style="margin-top: 0.3rem;">Production Build: 2026.09.13 • Multi-Calendar Edition</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">
+    <span>✓</span> คัดลอกคำสั่งเรียบร้อยแล้ว!
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // Copy Text to Clipboard
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("คัดลอก: " + text);
+      }).catch(err => {
+        console.error('Failed to copy', err);
+      });
+    }
+
+    // Show Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerHTML = '<span>✓</span> ' + msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    // Toggle FAQ Accordion
+    function toggleFaq(elem) {
+      const item = elem.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // Filter Commands Table
+    function filterCommands(category) {
+      // Update button states
+      const buttons = document.querySelectorAll('.cmd-filter-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter rows
+      const rows = document.querySelectorAll('#cmdTable tbody tr');
+      rows.forEach(row => {
+        if (category === 'all' || row.getAttribute('data-category') === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // Quick Search across sections and commands
+    function handleSearch(query) {
+      const q = query.toLowerCase().trim();
+      const rows = document.querySelectorAll('#cmdTable tbody tr');
+      const cards = document.querySelectorAll('.content section');
+
+      if (!q) {
+        rows.forEach(r => r.style.display = '');
+        cards.forEach(c => c.style.display = '');
+        return;
+      }
+
+      // Filter table rows
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+
+      // Filter sections
+      cards.forEach(sec => {
+        const text = sec.innerText.toLowerCase();
+        sec.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    // Active Sidebar Spy using IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          document.querySelectorAll('.sidebar .nav-item').forEach(link => {
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('section[id]').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>

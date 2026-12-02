@@ -1,0 +1,13 @@
+__pycache__/
+build/
+dist/
+*.exe
+MeetingBot.exe
+cloudflared.exe
+*.log
+.venv/
+scratch/
+.env
+.agents/
+*.db
+meeting_state.json

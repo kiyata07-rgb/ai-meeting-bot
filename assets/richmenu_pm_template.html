@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Rich Menu - Bot P'M</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Kanit', sans-serif; }
+  
+  body {
+    width: 2500px;
+    height: 843px;
+    background: radial-gradient(circle at 50% 20%, #064e3b 0%, #050b14 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 36px;
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card {
+    border-radius: 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 42px 30px 36px;
+    border: 4px solid;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Card 1: Status (Guard Emerald) */
+  .card-status {
+    background: linear-gradient(180deg, rgba(6, 78, 59, 0.6) 0%, rgba(10, 20, 28, 0.95) 100%);
+    border-color: #10b981;
+    box-shadow: 0 18px 40px rgba(16, 185, 129, 0.25);
+  }
+  .card-status .icon-ring {
+    background: rgba(16, 185, 129, 0.15);
+    border: 4px solid #34d399;
+    color: #34d399;
+  }
+  .card-status .tag-pill {
+    background: rgba(16, 185, 129, 0.2);
+    border: 2.5px solid #10b981;
+    color: #6ee7b7;
+  }
+  .card-status .btn-action {
+    background: linear-gradient(135deg, #059669, #10b981);
+    box-shadow: 0 10px 24px rgba(5, 150, 105, 0.45);
+  }
+
+  /* Card 2: Quota (Amber Gold) */
+  .card-quota {
+    background: linear-gradient(180deg, rgba(120, 53, 15, 0.6) 0%, rgba(10, 20, 28, 0.95) 100%);
+    border-color: #f59e0b;
+    box-shadow: 0 18px 40px rgba(245, 158, 11, 0.25);
+  }
+  .card-quota .icon-ring {
+    background: rgba(245, 158, 11, 0.15);
+    border: 4px solid #fbbf24;
+    color: #fbbf24;
+  }
+  .card-quota .tag-pill {
+    background: rgba(245, 158, 11, 0.2);
+    border: 2.5px solid #f59e0b;
+    color: #fde68a;
+  }
+  .card-quota .btn-action {
+    background: linear-gradient(135deg, #d97706, #f59e0b);
+    box-shadow: 0 10px 24px rgba(217, 119, 6, 0.45);
+  }
+
+  /* Card 3: Dashboard (Sapphire Blue) */
+  .card-dashboard {
+    background: linear-gradient(180deg, rgba(30, 58, 138, 0.6) 0%, rgba(10, 20, 28, 0.95) 100%);
+    border-color: #3b82f6;
+    box-shadow: 0 18px 40px rgba(59, 130, 246, 0.25);
+  }
+  .card-dashboard .icon-ring {
+    background: rgba(59, 130, 246, 0.15);
+    border: 4px solid #60a5fa;
+    color: #60a5fa;
+  }
+  .card-dashboard .tag-pill {
+    background: rgba(59, 130, 246, 0.2);
+    border: 2.5px solid #3b82f6;
+    color: #93c5fd;
+  }
+  .card-dashboard .btn-action {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45);
+  }
+
+  /* Inner elements */
+  .icon-ring {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 6px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+  }
+  .icon-ring svg {
+    width: 105px;
+    height: 105px;
+    stroke-width: 2.2;
+  }
+
+  .content-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .title {
+    font-size: 88px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-top: 10px;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+  }
+
+  .tag-pill {
+    margin-top: 16px;
+    padding: 8px 36px;
+    border-radius: 22px;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .sub {
+    font-size: 42px;
+    font-weight: 400;
+    color: #cbd5e1;
+    margin-top: 16px;
+    line-height: 1.2;
+  }
+
+  .btn-action {
+    width: 88%;
+    height: 102px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 48px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid">
+  <!-- Card 1: Guard Status -->
+  <div class="card card-status">
+    <div class="icon-ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <polyline points="9 12 11 14 15 10"></polyline>
+      </svg>
+    </div>
+    <div class="content-box">
+      <div class="title">ตรวจป้อมยาม</div>
+      <div class="tag-pill">พิมพ์ status</div>
+      <div class="sub">เช็คความพร้อมระบบ & AI 24 ชม.</div>
+    </div>
+    <div class="btn-action">รายงานด่วน ว.8 🛡️</div>
+  </div>
+
+  <!-- Card 2: Quota -->
+  <div class="card card-quota">
+    <div class="icon-ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+        <polygon points="12 11 10.5 14 13.5 14 12 17" fill="currentColor"></polygon>
+      </svg>
+    </div>
+    <div class="content-box">
+      <div class="title">เสบียงโควต้า</div>
+      <div class="tag-pill">พิมพ์ quota</div>
+      <div class="sub">เช็คโควต้าคงเหลือ LINE & AI</div>
+    </div>
+    <div class="btn-action">เช็คสต็อกเสบียง ⚡</div>
+  </div>
+
+  <!-- Card 3: Dashboard -->
+  <div class="card card-dashboard">
+    <div class="icon-ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+        <circle cx="6" cy="7" r="1" fill="currentColor"></circle>
+        <circle cx="9" cy="7" r="1" fill="currentColor"></circle>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </div>
+    <div class="content-box">
+      <div class="title">Dashboard ป้อม</div>
+      <div class="tag-pill">WEB PORTAL</div>
+      <div class="sub">เปิดมอนิเตอร์ศูนย์บัญชาการ</div>
+    </div>
+    <div class="btn-action">เข้าศูนย์บัญชาการ 🌐</div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+.env
+token.json
+credentials.json
+contacts.json
+*.db
+meeting_bot.db
+meeting_state.json
+scratch/
+.agents/
+
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Logs
+*.log
+meeting_bot.log
+meeting_bot_debug.log
+
+# PyInstaller builds and local Windows binaries (do not push 55MB binaries to GitHub)
+build/
+dist/
+MeetingBot.exe
+cloudflared.exe
+
+# OS generated files
+.DS_Store
+Thumbs.db

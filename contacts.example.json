@@ -1,0 +1,16 @@
+{
+  "aliases": {
+    "alice": "alice@example.com",
+    "bob": "bob@example.com"
+  },
+  "directory": {
+    "alice@example.com": {
+      "name": "Alice",
+      "role": "Engineering Lead"
+    },
+    "bob@example.com": {
+      "name": "Bob",
+      "role": "Product Manager"
+    }
+  }
+}
